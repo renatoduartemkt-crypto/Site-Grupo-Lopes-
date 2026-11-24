@@ -432,3 +432,8 @@ html{scroll-padding-top:var(--header-height,108px)}
 @media (prefers-reduced-motion:reduce){.pl-track{animation:none;width:auto}.partner-logos .pl-track ul{flex-wrap:wrap}.partner-logos ul[aria-hidden]{display:none}.pl-viewport{-webkit-mask-image:none;mask-image:none}}
 .partner-logos img{width:auto;height:auto;max-width:72px;max-height:28px;display:block}
 @media(max-width:700px){.partner-logos img{max-width:62px;max-height:25px}}
+/* Marcas distribuidas: duas fileiras */
+.partner-logos .pl-track ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,42px);grid-auto-columns:92px;gap:8px;padding-right:8px}
+.pl-track{animation-duration:38s}
+@media(max-width:700px){.partner-logos .pl-track ul{grid-template-rows:repeat(2,38px);grid-auto-columns:80px}}
+@media (prefers-reduced-motion:reduce){.partner-logos .pl-track ul{display:flex;flex-wrap:wrap}}
