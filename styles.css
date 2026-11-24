@@ -437,3 +437,7 @@ html{scroll-padding-top:var(--header-height,108px)}
 .pl-track{animation-duration:38s}
 @media(max-width:700px){.partner-logos .pl-track ul{grid-template-rows:repeat(2,38px);grid-auto-columns:80px}}
 @media (prefers-reduced-motion:reduce){.partner-logos .pl-track ul{display:flex;flex-wrap:wrap}}
+/* Marcas representadas pela A2J: linha fixa */
+.partner-static ul{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px}
+.partner-static li{width:auto}
+.brand-a2j .visit-link{margin-top:30px}
