@@ -445,13 +445,13 @@ html{scroll-padding-top:var(--header-height,108px)}
 /* Card da Lopes: mosaico animado (capa do folder) */
 .lopes-mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px;background:#fff;overflow:hidden}
 .lopes-mosaic>div{position:relative;overflow:hidden}
-.brand-lopes .lopes-mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;animation:lm-drift 16s ease-in-out infinite alternate;will-change:transform}
+.brand-slide .lopes-mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;animation:lm-drift 16s ease-in-out infinite alternate;will-change:transform}
 .lm-a{grid-column:1;grid-row:1/3}.lm-b{grid-column:2/4;grid-row:1}.lm-c{grid-column:2;grid-row:2}.lm-d{grid-column:3;grid-row:2}
 .lm-e{grid-column:1/3;grid-row:3}.lm-f{grid-column:3;grid-row:3/5}.lm-g{grid-column:1;grid-row:4}.lm-h{grid-column:2;grid-row:4}
-.brand-lopes .lm-b img{animation-duration:19s;animation-delay:-4s}.brand-lopes .lm-c img{animation-duration:13s;animation-delay:-8s}
-.brand-lopes .lm-d img{animation-duration:17s;animation-delay:-2s}.brand-lopes .lm-e img{animation-duration:21s;animation-delay:-11s}
-.brand-lopes .lm-f img{animation-duration:15s;animation-delay:-6s}.brand-lopes .lm-g img{animation-duration:18s;animation-delay:-9s}
-.brand-lopes .lm-h img{animation-duration:14s;animation-delay:-3s}
+.lopes-mosaic .lm-b img{animation-duration:19s;animation-delay:-4s}.lopes-mosaic .lm-c img{animation-duration:13s;animation-delay:-8s}
+.lopes-mosaic .lm-d img{animation-duration:17s;animation-delay:-2s}.lopes-mosaic .lm-e img{animation-duration:21s;animation-delay:-11s}
+.lopes-mosaic .lm-f img{animation-duration:15s;animation-delay:-6s}.lopes-mosaic .lm-g img{animation-duration:18s;animation-delay:-9s}
+.lopes-mosaic .lm-h img{animation-duration:14s;animation-delay:-3s}
 @keyframes lm-drift{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.14) translate(-2.5%,-2%)}}
 .lopes-mosaic:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-100%);animation:lm-shine 9s ease-in-out infinite;pointer-events:none}
 @keyframes lm-shine{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
@@ -459,7 +459,7 @@ html{scroll-padding-top:var(--header-height,108px)}
 .lm-c:after{animation-delay:1.5s!important}.lm-e:after{animation-delay:4.5s!important}.lm-b:after{animation-delay:7.5s!important}.lm-f:after{animation-delay:10.5s!important}
 .lm-a:after,.lm-d:after,.lm-g:after,.lm-h:after{animation:none!important}
 @keyframes lm-blink{0%,88%,100%{opacity:0}93%{opacity:.18}}
-@media (prefers-reduced-motion:reduce){.brand-lopes .lopes-mosaic img,.lopes-mosaic:after,.lopes-mosaic>div:after{animation:none}}
+@media (prefers-reduced-motion:reduce){.brand-slide .lopes-mosaic img,.lopes-mosaic:after,.lopes-mosaic>div:after{animation:none}}
 /* Impede que a faixa de logos alargue o card no celular */
 .brand-slide>*{min-width:0}
 .partner-logos{max-width:100%;min-width:0}
@@ -512,15 +512,6 @@ html{scroll-padding-top:var(--header-height,108px)}
 .fx-spark{position:absolute;bottom:8%;width:5px;height:5px;border-radius:50%;background:#f3d36b;box-shadow:0 0 10px 2px rgba(212,175,55,.8);opacity:0;animation:fx-spark 6s ease-out infinite;animation-delay:var(--d,0s);pointer-events:none}
 @keyframes fx-spark{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-55vh) scale(1);opacity:0}}
 .fx-lupus:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 44%,rgba(243,211,107,.18) 50%,transparent 56%);transform:translateX(-100%);animation:lm-shine 10s ease-in-out infinite;pointer-events:none}
-/* A2J: prateleiras em faixas verticais que sobem e descem, como estoque em movimento */
-.fx-strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#fff}
-.fx-strips>div{position:relative;overflow:hidden}
-.fx-strips i{position:absolute;top:-6%;height:112%;width:500%;background:var(--img) var(--pos,center)/cover no-repeat;animation:fx-up 11s ease-in-out infinite alternate}
-.fx-s0 i{left:0}.fx-s1 i{left:-100%;animation-name:fx-down}.fx-s2 i{left:-200%}.fx-s3 i{left:-300%;animation-name:fx-down}.fx-s4 i{left:-400%}
-.fx-s1 i,.fx-s3 i{animation-duration:13s}
-@keyframes fx-up{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
-@keyframes fx-down{from{transform:translateY(4%)}to{transform:translateY(-4%)}}
-.fx-s1 i,.fx-s3 i{filter:grayscale(1) brightness(1.2)}
-.fx-s1:before,.fx-s3:before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:color;opacity:.9;pointer-events:none}
-.fx-s1:before{background:#e85a2a}.fx-s3:before{background:#1b2d49}
 @media (prefers-reduced-motion:reduce){.fx *,.fx:after,.brand-slide .fx>img{animation:none!important}.fx-draw{stroke-dashoffset:0;opacity:.6}.fx-bit,.fx-spark,.fx-scan{display:none}}
+/* A2J: mosaico Stanley no padrão da Lopes; enquadra o rosto no bloco alto */
+.a2j-mosaic .lm-a img{object-position:center 25%}.a2j-mosaic .lm-f img{object-position:92% 6%;transform-origin:85% 15%}
