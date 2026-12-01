@@ -59,7 +59,7 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 | 7 | Cards da A2J e da Opta | Logos de marcas abaixo do texto (4 e 8) |
 | 8 | Mapa | Ao clicar num estado, aparecem as empresas que atuam nele |
 | 9 | Contato | E-mail abre o programa de e-mail; telefone liga no celular |
-| 10 | Links externos | "Visitar site" de cada empresa abre o site correto em nova aba |
+| 10 | Botões "Visitar o site" | Pílula na cor de cada empresa, com seta num círculo; abre o site correto em nova aba |
 | 11 | Cadeado | Endereço abre com `https://` e cadeado, sem aviso de segurança |
 
 Conferência automática, antes de subir (precisa de Python 3):

@@ -463,3 +463,16 @@ html{scroll-padding-top:var(--header-height,108px)}
 /* Impede que a faixa de logos alargue o card no celular */
 .brand-slide>*{min-width:0}
 .partner-logos{max-width:100%;min-width:0}
+/* Botão "Visitar site" dos cards de marcas: pílula com cor de cada empresa */
+.brand-slide .visit-link{--vl-bg:#1b2d49;--vl-fg:#fff;--vl-dot:#f37a52;--vl-dot-fg:#fff;display:inline-flex;align-items:center;justify-content:flex-start;gap:16px;width:auto;max-width:max-content;border:0;border-radius:999px;padding:7px 7px 7px 24px;background:var(--vl-bg);color:var(--vl-fg);font-size:15px;font-weight:700;letter-spacing:.01em;line-height:1;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}
+.brand-slide .visit-link b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--vl-dot);color:var(--vl-dot-fg);font-size:18px;font-weight:700;line-height:1;transition:transform .25s ease;animation:vl-nudge 4.5s ease-in-out infinite}
+.brand-slide:hover .visit-link,.brand-slide:focus-visible .visit-link{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(0,0,0,.5)}
+.brand-slide:hover .visit-link b,.brand-slide:focus-visible .visit-link b{animation:none;transform:translate(3px,-3px) scale(1.06)}
+@keyframes vl-nudge{0%,78%,100%{transform:translate(0,0)}84%{transform:translate(3px,-3px)}90%{transform:translate(0,0)}95%{transform:translate(2px,-2px)}}
+.brand-lopes .visit-link{--vl-bg:#f37a52;--vl-dot:#1b2d49}
+.brand-a2j .visit-link{--vl-bg:#1b2d49;--vl-dot:#e85a2a}
+.brand-opta .visit-link{--vl-bg:#f16524;--vl-dot:#1b2d49}
+.brand-trial .visit-link{--vl-bg:#fff;--vl-fg:#3d2eb9;--vl-dot:#3d2eb9}
+.brand-lupus .visit-link{--vl-bg:#fff;--vl-fg:#11120f;--vl-dot:#d4af37;--vl-dot-fg:#11120f}
+@media(max-width:700px){.brand-slide .visit-link{font-size:14px;padding-left:20px;gap:12px}.brand-slide .visit-link b{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.brand-slide .visit-link b{animation:none}}
