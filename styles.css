@@ -710,3 +710,10 @@ html{scroll-padding-top:var(--header-height,108px)}
  .tl-item{grid-template-columns:1fr 96px}
 }
 @media (prefers-reduced-motion:reduce){.tl-js .tl-item,.tl-js .tl-row:before{opacity:1;transform:none;transition:none}}
+.tl-mapa{padding:10%}
+/* Topo: laranja trocado pelo azul Lopes (botão principal e faixa de números) */
+.hg-btn{background:#1b2d49!important;color:#fff!important}
+.hg-btn:hover,.hg-btn:focus-visible{background:#2c4670!important;color:#fff!important}
+.hg-bar{background:#1b2d49!important}
+.hg-stats strong,.hg-stats span,.hg-stats li span{color:#fff!important}
+.hg-brands li,.hg-brands a,.hg-brands span{box-shadow:none}
