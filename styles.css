@@ -613,3 +613,9 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hg-mosaic .hm-chip{box-shadow:none;width:88%;padding:4% 5%}
 .hg-mosaic .hm-grupo .hm-chip{width:86%;aspect-ratio:2.4}
 .hm-tile:after{background:#f37a52}
+/* Topo: só logos (sem blocos de foto). 6 empresas em 2 fileiras de 3 e o Grupo numa faixa no meio; logos maiores */
+.hg-mosaic{grid-template-rows:1fr .8fr 1fr}
+.hm-grupo{grid-column:1/-1}
+.hg-mosaic .hm-chip{width:90%;height:72%;aspect-ratio:auto;padding:0}
+.hg-mosaic .hm-grupo .hm-chip{width:62%;height:78%;aspect-ratio:auto}
+.hg-mosaic .hm-chip img{width:100%;height:100%;object-fit:contain}
