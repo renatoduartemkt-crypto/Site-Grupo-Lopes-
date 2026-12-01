@@ -16,7 +16,7 @@ import re, sys
 
 
 def analisar(root):
-    fontes = ["index.html", "styles.css", "script.js"]
+    fontes = ["index.html", "privacidade.html", "styles.css", "script.js"]
     padrao = re.compile(r"""(?:src|href|content)\s*=\s*["']([^"'#]+)["']|url\(\s*["']?([^"')]+)["']?\s*\)|["'`]((?:\./)?assets/[^"'`\s)]+)["'`]""")
     proibidos = re.compile(r"github\.io|localhost|127\.0\.0\.1", re.I)
 

@@ -4,7 +4,7 @@ Para quem vai hospedar o site (TI, agência ou provedor). Leia antes de subir os
 
 ## 1. O que é este site
 
-- **Site estático:** 1 página (`index.html`), 1 arquivo de estilo (`styles.css`), 1 script (`script.js`) e a pasta `assets/` com imagens e fontes.
+- **Site estático:** 1 página principal (`index.html`) mais a página de privacidade (`privacidade.html`), 1 arquivo de estilo (`styles.css`), 1 script (`script.js`) e a pasta `assets/` com imagens e fontes.
 - **Não precisa de** banco de dados, PHP, WordPress, Node ou instalação.
 - **Não depende de nenhum serviço externo para funcionar:** fontes, imagens e animações estão todas dentro do pacote (sem CDN, sem Google Fonts).
 - **Todos os caminhos são relativos.** O site funciona na raiz do domínio (`grupolopes.com.br/`) ou numa subpasta (`dominio.com.br/grupo/`), sem editar nada.
@@ -15,6 +15,7 @@ Para quem vai hospedar o site (TI, agência ou provedor). Leia antes de subir os
 pacote-site-grupo-lopes-AAAA-MM-DD/
 ├── site/                     ← SUBIR O CONTEÚDO DESTA PASTA
 │   ├── index.html
+│   ├── privacidade.html
 │   ├── styles.css
 │   ├── script.js
 │   ├── .htaccess             (configuração Apache; arquivo oculto, não esquecer)
@@ -50,7 +51,7 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 
 | # | O que conferir | Como deve estar |
 |---|---|---|
-| 1 | Primeira tela | Logos das empresas girando devagar em volta da logo do Grupo; faixa laranja com 30+ / 6 / 12 |
+| 1 | Primeira tela | Logos das empresas girando devagar em volta da logo do Grupo; faixa laranja com 30+ / 6 / 13 |
 | 2 | Fontes | Textos na fonte Azo Sans (arredondada), não em Arial/Times |
 | 3 | Menu | Links do topo levam a cada seção; no celular, cabeçalho baixo com botão "Menu" que abre e fecha a lista |
 | 4 | Nossa história | Linha do tempo rola para os lados |
@@ -60,7 +61,8 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 | 8 | Mapa | Ao clicar num estado, aparecem as empresas que atuam nele |
 | 9 | Contato | E-mail abre o programa de e-mail; telefone liga no celular |
 | 10 | Botões "Visitar o site" | Pílula na cor de cada empresa, com seta num círculo; abre o site correto em nova aba |
-| 11 | Cadeado | Endereço abre com `https://` e cadeado, sem aviso de segurança |
+| 11 | Privacidade | Link "Política de privacidade" no rodapé abre a página e o "Voltar ao site" retorna |
+| 12 | Cadeado | Endereço abre com `https://` e cadeado, sem aviso de segurança |
 
 Conferência automática, antes de subir (precisa de Python 3):
 

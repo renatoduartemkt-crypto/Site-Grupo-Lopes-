@@ -30,7 +30,7 @@ if destino.exists():
 site = destino / "site"
 (site / "assets").mkdir(parents=True)
 
-arquivos = ["index.html", "styles.css", "script.js", ".htaccess", "robots.txt"]
+arquivos = ["index.html", "privacidade.html", "styles.css", "script.js", ".htaccess", "robots.txt"]
 arquivos += sorted(c for c in citados if c.startswith("assets/"))
 for rel in arquivos:
     shutil.copy2(raiz / rel, site / rel)

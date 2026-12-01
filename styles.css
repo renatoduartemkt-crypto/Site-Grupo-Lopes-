@@ -524,8 +524,8 @@ html{scroll-padding-top:var(--header-height,108px)}
 .a2j-mosaic .lm-e .lm-alt img{object-position:center 30%}
 @media (prefers-reduced-motion:reduce){.lm-alt{animation:none}}
 /* Auditoria UX (dez/2026) */
-/* 1. Celular: menu recolhido com botão, cabeçalho baixo */
-@media(max-width:700px){
+/* 1. Celular e tablet: menu recolhido com botão, cabeçalho baixo */
+@media(max-width:980px){
  .site-header{min-height:0;height:76px;padding:0 5vw}
  .site-header nav{display:none!important}
  .site-header .menu-toggle{display:flex!important;font-size:18px;font-weight:700;padding:12px 4px}
@@ -570,3 +570,14 @@ html{scroll-padding-top:var(--header-height,108px)}
 }
 /* 4. Teclado: empresas fora da vez ficam transparentes, mas continuam focáveis (o script rola até elas) */
 .brands .brand-slide{visibility:visible}
+/* 5. Contraste (WCAG AA 4,5:1). Topo: laranja suave mantido, texto passa a navy (5,1:1).
+   Rótulos laranja e fundos laranja com texto branco usam um laranja mais fechado (#bf4419, 5,2:1). */
+:root{--orange-a11y:#bf4419}
+.hg-stats strong,.hg-stats span,.hg-stats li span{color:#1b2d49!important}
+.hg-btn{color:#1b2d49!important}
+.hg-btn:hover{color:#fff!important}
+.value-grid article>span,.contact-item span,.contact-note a{color:var(--orange-a11y)}
+.button-primary{background:var(--orange-a11y)}
+.milestone-accent .milestone-body{background:var(--orange-a11y)}
+.footer-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.footer-legal a:hover{color:#f37a52}
