@@ -581,3 +581,29 @@ html{scroll-padding-top:var(--header-height,108px)}
 .milestone-accent .milestone-body{background:var(--orange-a11y)}
 .footer-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .footer-legal a:hover{color:#f37a52}
+/* Topo: mosaico das 6 empresas (substitui a órbita girando). Blocos do mesmo tamanho, sem rotação. */
+.hg-mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;background:transparent}
+.hm-tile{position:relative;overflow:hidden;border-radius:6px;background:#1b2d49;display:grid;place-items:center;opacity:0;transform:scale(.94);animation:hm-in .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes hm-in{to{opacity:1;transform:none}}
+.hm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:lm-drift 16s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-2.3s)}
+.hm-tile:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.hm-dfs:before{background:#061f3b;mix-blend-mode:multiply;opacity:.55}
+.hm-opta:before{background:#f16524;mix-blend-mode:multiply;opacity:.6}
+.hm-trial{background:linear-gradient(135deg,#6734bd,#3d2eb9 50%,#103fc1)}
+.hm-trial:before{background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:18px 18px;animation:fx-gridmove 10s linear infinite}
+.hm-lupus{background:radial-gradient(circle at 70% 30%,#3a3220,#11120f 70%)}
+.hm-lupus:before{background:radial-gradient(circle at 50% 50%,rgba(212,175,55,.35),transparent 60%);animation:hm-glow 6s ease-in-out infinite alternate}
+@keyframes hm-glow{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.hm-grupo{background:#1b2d49}
+.hm-grupo:before{background:radial-gradient(circle at 50% 50%,rgba(243,122,82,.35),transparent 65%);animation:hm-glow 5s ease-in-out infinite alternate}
+.hm-chip{position:relative;z-index:3;width:74%;aspect-ratio:2.2;background:#fff;border-radius:10px;display:grid;place-items:center;padding:9% 10%;box-sizing:border-box;box-shadow:0 10px 24px -10px rgba(0,0,0,.55);animation:hm-float 6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.1s)}
+.hm-chip img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.hm-grupo .hm-chip{background:transparent;box-shadow:none;width:84%;aspect-ratio:2.6;padding:0}
+@keyframes hm-float{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
+.hg-mosaic:after{content:"";position:absolute;inset:-20%;z-index:4;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.22) 50%,transparent 56%);transform:translateX(-100%);animation:lm-shine 10s ease-in-out infinite;pointer-events:none}
+.hg-mosaic{overflow:hidden;border-radius:8px}
+.hm-tile:after{content:"";position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none;animation:lm-blink 14s ease-in-out infinite}
+.hm-lopes:after{animation-delay:1s}.hm-dfs:after{animation-delay:3.3s}.hm-a2j:after{animation-delay:5.6s}.hm-opta:after{animation-delay:7.9s}.hm-trial:after{animation-delay:10.2s}.hm-lupus:after{animation-delay:12.5s}
+.hm-grupo:after,.hm-foto1:after,.hm-foto2:after{animation:none}
+@media(max-width:700px){.hg-mosaic{order:0;width:min(90vw,420px);margin:8px auto 20px}}
+@media (prefers-reduced-motion:reduce){.hm-tile{opacity:1;transform:none;animation:none}.hm-bg,.hm-chip,.hm-tile:before,.hm-tile:after,.hg-mosaic:after{animation:none!important}}

@@ -51,7 +51,7 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 
 | # | O que conferir | Como deve estar |
 |---|---|---|
-| 1 | Primeira tela | Logos das empresas girando devagar em volta da logo do Grupo; faixa laranja com 30+ / 6 / 13 |
+| 1 | Primeira tela | Mosaico 3×3 com as 6 empresas e o Grupo no centro, blocos se movendo devagar (sem girar); faixa laranja com 30+ / 6 / 13 |
 | 2 | Fontes | Textos na fonte Azo Sans (arredondada), não em Arial/Times |
 | 3 | Menu | Links do topo levam a cada seção; no celular, cabeçalho baixo com botão "Menu" que abre e fecha a lista |
 | 4 | Nossa história | Linha do tempo rola para os lados |
