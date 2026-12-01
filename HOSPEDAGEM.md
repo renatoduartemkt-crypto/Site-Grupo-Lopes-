@@ -51,7 +51,7 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 
 | # | O que conferir | Como deve estar |
 |---|---|---|
-| 1 | Primeira tela | Prisma 3D de 6 faces (uma por empresa) girando na horizontal e parando em cada empresa, sempre com 3 empresas à vista; logo do Grupo abaixo; faixa azul-marinho com 30+ / 6 / 13 |
+| 1 | Primeira tela | Prisma 3D de 6 faces (uma por empresa) girando na horizontal e parando em cada empresa, sempre com 3 empresas à vista; logo do Grupo grande, acima e centralizado; faixa azul-marinho com 30+ / 6 / 13 |
 | 2 | Fontes | Textos na fonte Azo Sans (arredondada), não em Arial/Times |
 | 3 | Menu | Links do topo levam a cada seção; no celular, cabeçalho baixo com botão "Menu" que abre e fecha a lista |
 | 4 | Nossa história | No computador, uma arte por vez com as abas "1995 – 2021" e "2021 – 2026"; no celular, lista vertical com os mesmos 18 marcos |

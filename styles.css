@@ -846,3 +846,9 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hg-prism-grupo{width:34cqw;height:auto;margin-top:3cqw}
 @media(max-width:700px){.hg-prism-wrap{--fw:44cqw;--fh:27cqw}.hg-prism-stage{margin-top:6cqw}}
 @media (prefers-reduced-motion:reduce){.hg-prism{animation:none}}
+/* Topo: logo do Grupo em cima e no centro, as empresas girando embaixo */
+.hg-prism-wrap .hg-prism-grupo{order:-1;width:58cqw;margin:0 0 7cqw}
+.hg-prism-stage{margin-top:0}
+.hg-prism-shadow{margin-top:6cqw}
+.hg-prism-wrap:before{inset:8% 2% 4%}
+@media(max-width:700px){.hg-prism-wrap .hg-prism-grupo{width:56cqw;margin-bottom:6cqw}}
