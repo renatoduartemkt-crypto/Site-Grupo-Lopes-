@@ -55,7 +55,7 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 | 3 | Menu | Links do topo levam a cada seção; no celular, botão "Menu" abre e fecha |
 | 4 | Nossa história | Linha do tempo rola para os lados |
 | 5 | Nossas marcas | Ao rolar, os 6 cards trocam (01/06 a 06/06) |
-| 6 | Card da Lopes | Mosaico de fotos laranja e azul se movendo; faixa de 14 logos deslizando |
+| 6 | Fotos dos 6 cards | Mosaico em blocos se movendo devagar, com blocos nas cores de cada empresa; na Lopes, faixa de 14 logos deslizando |
 | 7 | Cards da A2J e da Opta | Logos de marcas abaixo do texto (4 e 8) |
 | 8 | Mapa | Ao clicar num estado, aparecem as empresas que atuam nele |
 | 9 | Contato | E-mail abre o programa de e-mail; telefone liga no celular |

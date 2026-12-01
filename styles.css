@@ -476,3 +476,35 @@ html{scroll-padding-top:var(--header-height,108px)}
 .brand-lupus .visit-link{--vl-bg:#fff;--vl-fg:#11120f;--vl-dot:#d4af37;--vl-dot-fg:#11120f}
 @media(max-width:700px){.brand-slide .visit-link{font-size:14px;padding-left:20px;gap:12px}.brand-slide .visit-link b{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.brand-slide .visit-link b{animation:none}}
+/* Cards das demais empresas: foto fatiada em mosaico animado, nas cores de cada marca */
+.co-mosaic{--c1:#1b2d49;--c2:#f37a52;position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px;background:#fff;overflow:hidden}
+.co-mosaic>div{position:relative;overflow:hidden}
+.co-mosaic i{position:absolute;background:var(--img) var(--pos,center)/cover no-repeat;transform-origin:center;animation:lm-drift 16s ease-in-out infinite alternate;will-change:transform}
+.co-mosaic .lm-a i{width:300%;height:200%;left:0;top:0}
+.co-mosaic .lm-b i{width:150%;height:400%;left:-50%;top:0}
+.co-mosaic .lm-c i{width:300%;height:400%;left:-100%;top:-100%}
+.co-mosaic .lm-d i{width:300%;height:400%;left:-200%;top:-100%}
+.co-mosaic .lm-e i{width:150%;height:400%;left:0;top:-200%}
+.co-mosaic .lm-f i{width:300%;height:200%;left:-200%;top:-100%}
+.co-mosaic .lm-g i{width:300%;height:400%;left:0;top:-300%}
+.co-mosaic .lm-h i{width:300%;height:400%;left:-100%;top:-300%}
+.co-mosaic .lm-b i{animation-duration:19s;animation-delay:-4s}.co-mosaic .lm-c i{animation-duration:13s;animation-delay:-8s}
+.co-mosaic .lm-d i{animation-duration:17s;animation-delay:-2s}.co-mosaic .lm-e i{animation-duration:21s;animation-delay:-11s}
+.co-mosaic .lm-f i{animation-duration:15s;animation-delay:-6s}.co-mosaic .lm-g i{animation-duration:18s;animation-delay:-9s}
+.co-mosaic .lm-h i{animation-duration:14s;animation-delay:-3s}
+.co-mosaic>div:before{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;pointer-events:none;z-index:1}
+.co-mosaic .lm-a i,.co-mosaic .lm-d i,.co-mosaic .lm-g i,.co-mosaic .lm-c i,.co-mosaic .lm-f i{filter:grayscale(1) brightness(1.25) contrast(1.05)}
+.co-mosaic .lm-a:before,.co-mosaic .lm-d:before,.co-mosaic .lm-g:before{background:var(--c1);mix-blend-mode:color;opacity:.92}
+.co-mosaic .lm-c:before,.co-mosaic .lm-f:before{background:var(--c2);mix-blend-mode:color;opacity:.92}
+.co-mosaic:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-100%);animation:lm-shine 9s ease-in-out infinite;pointer-events:none;z-index:2}
+.co-mosaic>div:after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:lm-blink 12s ease-in-out infinite;pointer-events:none;z-index:2}
+.co-mosaic .lm-c:after{animation-delay:1.5s}.co-mosaic .lm-e:after{animation-delay:4.5s}.co-mosaic .lm-b:after{animation-delay:7.5s}.co-mosaic .lm-f:after{animation-delay:10.5s}
+.co-mosaic .lm-a:after,.co-mosaic .lm-d:after,.co-mosaic .lm-g:after,.co-mosaic .lm-h:after{animation:none}
+.brand-dfs .co-mosaic{--c1:#061f3b;--c2:#e8742b;background:rgba(255,255,255,.85)}
+.brand-a2j .co-mosaic{--c1:#1b2d49;--c2:#e85a2a}
+.brand-opta .co-mosaic{--c1:#1b2d49;--c2:#f16524}
+.brand-trial .co-mosaic{--c1:#3d2eb9;--c2:#6734bd;background:rgba(255,255,255,.85)}
+.brand-lupus .co-mosaic{--c1:#11120f;--c2:#d4af37;background:#d4af37}
+@media (prefers-reduced-motion:reduce){.co-mosaic i,.co-mosaic:after,.co-mosaic>div:after{animation:none}}
+.brand-lupus .co-mosaic .lm-c i{filter:none}.brand-lupus .co-mosaic .lm-c:before{opacity:0}
+.brand-lupus .co-mosaic .lm-h i{filter:grayscale(1) brightness(1.25) contrast(1.05)}.brand-lupus .co-mosaic .lm-h:before{background:var(--c2);mix-blend-mode:color;opacity:.92}
