@@ -173,3 +173,9 @@ syncHeaderHeight();
  tl.classList.add('tl-js');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
  tl.querySelectorAll('.tl-row').forEach(r=>io.observe(r));})();
+
+// Artes da linha do tempo: aparecem suavemente ao entrar na tela
+(()=>{const arts=document.querySelectorAll('.tl-art');if(!arts.length)return;
+ if(!('IntersectionObserver' in window)||prefersReduced.matches){arts.forEach(a=>a.classList.add('is-in'));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.15});
+ arts.forEach(a=>io.observe(a));})();

@@ -717,3 +717,18 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hg-bar{background:#1b2d49!important}
 .hg-stats strong,.hg-stats span,.hg-stats li span{color:#fff!important}
 .hg-brands li,.hg-brands a,.hg-brands span{box-shadow:none}
+/* Nossa história com as 2 artes do cliente (computador) e lista vertical com os mesmos 18 marcos (celular/tablet) */
+.tl-arts{display:grid;gap:28px;padding:10px 4.5vw 20px}
+.tl-art{width:100%;height:auto;display:block}
+.tl-mobile{display:none}
+.tl-art{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.tl-art.is-in{opacity:1;transform:none}
+.no-io .tl-art{opacity:1;transform:none}
+@media(max-width:980px){
+ .tl-arts{display:none}
+ .tl-mobile{display:block}
+ .tl-mobile .tl-item{grid-template-columns:1fr 84px}
+ .tl-mobile .tl-media{width:84px;padding:6%}
+}
+@media (prefers-reduced-motion:reduce){.tl-art{opacity:1;transform:none;transition:none}}
+@media(max-width:980px){.tl-mobile .tl-text{grid-row:1;grid-column:1;align-self:center;padding:0!important;align-items:flex-start}.tl-mobile .tl-media{grid-row:1;grid-column:2;margin:0!important}.tl-mobile .tl-text:after{display:none}}

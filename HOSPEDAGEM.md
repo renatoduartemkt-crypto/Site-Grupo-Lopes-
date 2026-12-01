@@ -54,7 +54,7 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 | 1 | Primeira tela | Mosaico de logos em blocos brancos: 6 empresas em 2 fileiras de 3 e o Grupo numa faixa no meio, com filete na cor de cada marca; logos flutuando de leve (sem girar); faixa azul-marinho com 30+ / 6 / 13 |
 | 2 | Fontes | Textos na fonte Azo Sans (arredondada), não em Arial/Times |
 | 3 | Menu | Links do topo levam a cada seção; no celular, cabeçalho baixo com botão "Menu" que abre e fecha a lista |
-| 4 | Nossa história | Fundo branco; 12 marcos em 2 faixas (1995–2014 e 2020–2025); ao rolar até a seção, a linha se desenha e os marcos aparecem um a um; no celular, linha vertical |
+| 4 | Nossa história | No computador, as 2 artes da linha do tempo (1995–2021 e 2021–2026), uma abaixo da outra; no celular, lista vertical com os mesmos 18 marcos e miniaturas |
 | 5 | Nossas marcas | Ao rolar, os 6 cards trocam (01/06 a 06/06); as bolinhas no alto levam direto a cada empresa e "Pular para Onde estamos" salta a sequência; com a tecla Tab, a sequência acompanha o foco |
 | 6 | Fotos dos 6 cards | Cada empresa com uma animação própria: Lopes (mosaico do folder), DFS (linhas de planta), A2J (mosaico laranja e azul com fotos de ferramentas Stanley; 5 blocos trocam de foto de tempos em tempos), Opta (rede de conexões), TriAL (varredura digital), Lupus (gráfico dourado subindo). Na Lopes, faixa de 14 logos deslizando |
 | 7 | Cards da A2J e da Opta | Logos de marcas abaixo do texto (4 e 8) |
