@@ -515,3 +515,11 @@ html{scroll-padding-top:var(--header-height,108px)}
 @media (prefers-reduced-motion:reduce){.fx *,.fx:after,.brand-slide .fx>img{animation:none!important}.fx-draw{stroke-dashoffset:0;opacity:.6}.fx-bit,.fx-spark,.fx-scan{display:none}}
 /* A2J: mosaico Stanley no padrão da Lopes; enquadra o rosto no bloco alto */
 .a2j-mosaic .lm-a img{object-position:center 25%}.a2j-mosaic .lm-f img{object-position:92% 6%;transform-origin:85% 15%}
+/* A2J: blocos que alternam entre duas fotos */
+.lm-alt{position:absolute;inset:0;opacity:0;animation:lm-swap 16s ease-in-out infinite;z-index:1}
+@keyframes lm-swap{0%,38%{opacity:0}48%,88%{opacity:1}98%,100%{opacity:0}}
+.a2j-mosaic .lm-c .lm-alt{animation-delay:-3s}.a2j-mosaic .lm-d .lm-alt{animation-delay:-11s}
+.a2j-mosaic .lm-e .lm-alt{animation-delay:-6s}.a2j-mosaic .lm-f .lm-alt{animation-delay:-14s}.a2j-mosaic .lm-h .lm-alt{animation-delay:-8s}
+.a2j-mosaic .lm-f .lm-alt img{object-position:center 8%;transform-origin:50% 15%}
+.a2j-mosaic .lm-e .lm-alt img{object-position:center 30%}
+@media (prefers-reduced-motion:reduce){.lm-alt{animation:none}}
