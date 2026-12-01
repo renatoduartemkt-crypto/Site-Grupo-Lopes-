@@ -1,0 +1,36 @@
+# Grupo Lopes - configuração para servidores Apache (cPanel, Hostgator, Locaweb etc.).
+# Em servidores Nginx/IIS este arquivo é ignorado; veja LEIA-ME-HOSPEDAGEM.md.
+
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+
+# Tipos de arquivo usados pelo site (alguns servidores antigos não conhecem webp/ttf)
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/ttf .ttf
+  AddType font/woff2 .woff2
+  AddType text/css .css
+  AddType application/javascript .js
+  AddCharset UTF-8 .html .css .js
+</IfModule>
+
+# Compressão de texto
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml font/ttf
+</IfModule>
+
+# Cache: página sempre conferida; imagens e fontes por 30 dias
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType font/ttf "access plus 1 year"
+</IfModule>
+
+# Alguns provedores bloqueiam a diretiva Options; se o servidor permitir,
+# descomente a linha abaixo para não listar o conteúdo das pastas.
+# Options -Indexes
