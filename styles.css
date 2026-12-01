@@ -619,3 +619,50 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hg-mosaic .hm-chip{width:90%;height:72%;aspect-ratio:auto;padding:0}
 .hg-mosaic .hm-grupo .hm-chip{width:62%;height:78%;aspect-ratio:auto}
 .hg-mosaic .hm-chip img{width:100%;height:100%;object-fit:contain}
+/* Nossa história: linha do tempo em 2 faixas, marcos alternados acima e abaixo da linha (referência do cliente) */
+.tl{padding:30px 4.5vw 10px;--tl-top:230px;--tl-dot:40px;--tl-bot:230px}
+.tl-row{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(9,1fr);position:relative}
+.tl-row:before{content:"";position:absolute;left:0;right:0;top:calc(var(--tl-top) + var(--tl-dot)/2 - 2px);height:4px;background:#ffffff55;border-radius:2px}
+.tl-item{display:grid;grid-template-rows:var(--tl-top) var(--tl-dot) var(--tl-bot);justify-items:center;text-align:center;position:relative;min-width:0}
+.tl-dot{grid-row:2;align-self:center;width:30px;height:30px;border-radius:50%;background:#1b2d49;border:7px solid #fff;box-shadow:0 0 0 4px #1b2d49;z-index:1}
+.tl-text{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px;position:relative}
+.tl-year{font-size:38px;font-weight:700;color:#f37a52;line-height:1;letter-spacing:-.01em}
+.tl-label{font-size:17px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1.25;max-width:15ch}
+.tl-text:after{content:"";position:absolute;left:50%;width:3px;margin-left:-1.5px;background:#ffffffaa}
+.tl-up .tl-text{grid-row:1;align-self:end;padding-bottom:64px}
+.tl-up .tl-text:after{bottom:0;height:56px}
+.tl-down .tl-text{grid-row:3;align-self:start;padding-top:64px}
+.tl-down .tl-text:after{top:0;height:56px}
+.tl-media{width:min(150px,82%);aspect-ratio:1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 26px -14px #000c;display:grid;place-items:center}
+.tl-media img{width:100%;height:100%;object-fit:cover;display:block}
+.tl-up .tl-media{grid-row:3;align-self:start;margin-top:22px}
+.tl-down .tl-media{grid-row:1;align-self:end;margin-bottom:22px}
+.tl-logo{padding:16%}
+.tl-logo img{object-fit:contain}
+.tl-selo{background:#f37a52;color:#1b2d49;border-radius:50%;font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;text-align:center;padding:12%}
+.tl-end{margin:6px 0 0;text-align:right;font-size:22px;color:#cbd2dd;text-transform:uppercase;letter-spacing:.06em}
+.tl-end strong{color:#fff}
+/* Entrada suave dos marcos ao carregar */
+.tl-item{animation:tl-in .6s ease both}
+.tl-row .tl-item:nth-child(2){animation-delay:.05s}.tl-row .tl-item:nth-child(3){animation-delay:.1s}.tl-row .tl-item:nth-child(4){animation-delay:.15s}.tl-row .tl-item:nth-child(5){animation-delay:.2s}.tl-row .tl-item:nth-child(6){animation-delay:.25s}.tl-row .tl-item:nth-child(7){animation-delay:.3s}.tl-row .tl-item:nth-child(8){animation-delay:.35s}.tl-row .tl-item:nth-child(9){animation-delay:.4s}
+@keyframes tl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tl-item:hover .tl-media{transform:translateY(-4px);transition:transform .25s}
+/* Telas médias: menos espaço vertical */
+@media(max-width:1200px){.tl{--tl-top:210px;--tl-bot:200px}.tl-year{font-size:32px}.tl-label{font-size:16px}}
+/* Celular e tablet: linha vertical à esquerda, marco com texto e miniatura lado a lado */
+@media(max-width:980px){
+ .tl{padding:20px 6vw 0}
+ .tl-row{grid-template-columns:1fr;margin:0;padding-left:44px}
+ .tl-row:before{left:14px;right:auto;top:0;bottom:0;width:4px;height:auto}
+ .tl-row-a{padding-bottom:0}
+ .tl-item{grid-template-rows:none;grid-template-columns:1fr 110px;align-items:center;justify-items:start;text-align:left;gap:16px;padding:18px 0;position:relative}
+ .tl-dot{position:absolute;left:-44px;top:50%;margin-top:-15px;grid-row:auto}
+ .tl-up .tl-text,.tl-down .tl-text{grid-row:1;grid-column:1;align-self:center;padding:0;align-items:flex-start}
+ .tl-text:after{display:none}
+ .tl-up .tl-media,.tl-down .tl-media{grid-row:1;grid-column:2;margin:0;width:110px}
+ .tl-label{max-width:none;font-size:18px}
+ .tl-year{font-size:32px}
+ .tl-end{text-align:left;margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){.tl-item{animation:none}}
+@media(max-width:980px){.tl-item{grid-template-columns:1fr 84px;padding:10px 0;gap:12px}.tl-up .tl-media,.tl-down .tl-media{width:84px;border-radius:10px}.tl-selo{font-size:17px}.tl-year{font-size:28px}.tl-label{font-size:17px}.tl-text{gap:2px}}
