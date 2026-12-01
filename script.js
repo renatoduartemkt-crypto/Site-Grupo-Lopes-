@@ -167,3 +167,9 @@ addEventListener('resize',syncHeaderHeight);
 prefersReduced.addEventListener('change',syncHeaderHeight);
 new ResizeObserver(syncHeaderHeight).observe(visibleHeader);
 syncHeaderHeight();
+
+// Linha do tempo: desenha a linha e mostra os marcos quando cada faixa entra na tela
+(()=>{const tl=document.querySelector('.tl');if(!tl||!('IntersectionObserver' in window)||prefersReduced.matches)return;
+ tl.classList.add('tl-js');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+ tl.querySelectorAll('.tl-row').forEach(r=>io.observe(r));})();
