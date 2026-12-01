@@ -732,3 +732,18 @@ html{scroll-padding-top:var(--header-height,108px)}
 }
 @media (prefers-reduced-motion:reduce){.tl-art{opacity:1;transform:none;transition:none}}
 @media(max-width:980px){.tl-mobile .tl-text{grid-row:1;grid-column:1;align-self:center;padding:0!important;align-items:flex-start}.tl-mobile .tl-media{grid-row:1;grid-column:2;margin:0!important}.tl-mobile .tl-text:after{display:none}}
+/* Topo: logos com área visual equivalente (largura proporcional à raiz da proporção do logo) */
+.hg-mosaic .hm-tile:not(.hm-grupo) .hm-chip{height:auto;aspect-ratio:auto;padding:0}
+.hg-mosaic .hm-tile:not(.hm-grupo) .hm-chip img{width:100%;height:auto}
+.hg-mosaic .hm-lopes .hm-chip{width:75%}
+.hg-mosaic .hm-dfs .hm-chip{width:63%}
+.hg-mosaic .hm-a2j .hm-chip{width:46%}
+.hg-mosaic .hm-opta .hm-chip{width:61%}
+.hg-mosaic .hm-trial .hm-chip{width:86%}
+.hg-mosaic .hm-lupus .hm-chip{width:79%}
+.hg-mosaic .hm-grupo .hm-chip{width:52%}
+/* Faixa de logos do topo: mesma proporção visual do mosaico */
+.hg-brands li{display:grid;place-items:center}
+.hg-brands li img{height:auto!important;max-height:80%}
+.hg-brands .hb-lopes img{width:75%!important}.hg-brands .hb-dfs img{width:63%!important}.hg-brands .hb-a2j img{width:46%!important}
+.hg-brands .hb-opta img{width:61%!important}.hg-brands .hb-trial img{width:86%!important}.hg-brands .hb-lupus img{width:79%!important}
