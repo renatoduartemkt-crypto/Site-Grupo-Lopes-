@@ -823,3 +823,26 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hg-cube-grupo{width:40cqw;height:auto;margin-top:2cqw;opacity:.95}
 @media(max-width:700px){.hg-cube-wrap{--s:44cqw}.hg-scene{margin-top:4cqw}}
 @media (prefers-reduced-motion:reduce){.hg-cube,.hg-cube-shadow{animation:none}}
+/* Topo: prisma de 6 faces (uma por empresa) girando só na horizontal, parando em cada empresa.
+   Sempre 3 empresas visíveis ao mesmo tempo, sem faces achatadas; fundo suave para destacar do branco. */
+.hg-prism-wrap{display:grid;place-items:center;align-content:center;--fw:54cqw;--fh:33cqw;--ap:calc(var(--fw)*.866)}
+.hg-prism-wrap:before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,#e7ecf3 0%,#eef2f7 55%,rgba(238,242,247,0) 100%);z-index:-1}
+.hg-prism-stage{width:var(--fw);height:var(--fh);perspective:1800px;margin-top:-4cqw}
+.hg-prism{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg);animation:hg-prism 24s cubic-bezier(.7,0,.3,1) infinite}
+.pf{position:absolute;inset:0;background:linear-gradient(180deg,#fff 0%,#f6f8fb 100%);border:1px solid #d3dae4;border-radius:12px;display:grid;place-items:center;transform:rotateY(calc(var(--k)*-60deg)) translateZ(var(--ap));box-shadow:inset 0 -7px 0 var(--c),0 1px 0 #fff inset;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pf img{width:var(--w);height:auto;max-height:64%;object-fit:contain;image-rendering:auto}
+.pf-lopes{--c:#e8542b;--w:70%}.pf-dfs{--c:#1b2d49;--w:58%}.pf-a2j{--c:#e85a2a;--w:42%}
+.pf-opta{--c:#f16524;--w:56%}.pf-trial{--c:#5a35bd;--w:80%}.pf-lupus{--c:#c9a43a;--w:70%}
+@keyframes hg-prism{
+ 0%,12%{transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg) rotateY(0deg)}
+ 16.6%,28.6%{transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg) rotateY(60deg)}
+ 33.3%,45.3%{transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg) rotateY(120deg)}
+ 50%,62%{transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg) rotateY(180deg)}
+ 66.6%,78.6%{transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg) rotateY(240deg)}
+ 83.3%,95.3%{transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg) rotateY(300deg)}
+ 100%{transform:translateZ(calc(var(--ap)*-1)) rotateX(-8deg) rotateY(360deg)}
+}
+.hg-prism-shadow{width:calc(var(--fw)*1.5);height:calc(var(--fh)*.22);margin-top:7cqw;border-radius:50%;background:radial-gradient(ellipse at center,rgba(27,45,73,.32),transparent 70%)}
+.hg-prism-grupo{width:34cqw;height:auto;margin-top:3cqw}
+@media(max-width:700px){.hg-prism-wrap{--fw:44cqw;--fh:27cqw}.hg-prism-stage{margin-top:6cqw}}
+@media (prefers-reduced-motion:reduce){.hg-prism{animation:none}}
