@@ -29,14 +29,28 @@ function updateMotion(){
   slides.forEach((slide,index)=>{
     slide.style.removeProperty('transform');
     slide.classList.toggle('is-active',flow||index===active);
-    slide.inert=!flow&&index!==active;
-    if(flow||index===active)slide.removeAttribute('aria-hidden');
-    else slide.setAttribute('aria-hidden','true');
+    slide.inert=false;slide.removeAttribute('aria-hidden');
   });
   brandCurrent.textContent=String(active+1).padStart(2,'0');
+  document.querySelectorAll('.brand-dot').forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
   brandMeter.style.width=`${p*100}%`;
 }
 function requestUpdate(){if(!ticking){requestAnimationFrame(updateMotion);ticking=true}}
+// Leva a rolagem até a empresa n (0 a 5) dentro da sequência de marcas
+function brandFlow(){return prefersReduced.matches||innerWidth<=700||brands?.classList.contains('brands-flow')}
+function scrollToBrand(n,instant){
+ if(!brands)return;
+ if(brandFlow()){slides[n]?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const zoom=pageZoom();const headerBottom=header.getBoundingClientRect().bottom;
+ const border=parseFloat(getComputedStyle(brands).borderTopWidth)*zoom;
+ const pinned=brands.querySelector('.brands-sticky').getBoundingClientRect().height;
+ const range=brands.clientHeight*zoom-pinned;
+ const top=brands.getBoundingClientRect().top+scrollY;
+ scrollTo({top:top-headerBottom+border+((n+0.5)/slides.length)*range,behavior:(instant||prefersReduced.matches)?'instant':'smooth'});
+}
+document.querySelectorAll('.brand-dot').forEach(d=>d.addEventListener('click',()=>scrollToBrand(+d.dataset.index)));
+// Teclado: ao focar algo dentro de uma empresa, a sequência vai até ela
+slides.forEach((slide,i)=>slide.addEventListener('focusin',()=>{if(!brandFlow())setTimeout(()=>{if(!slide.classList.contains('is-active'))scrollToBrand(i,true)},30)}));
 addEventListener('scroll',requestUpdate,{passive:true});addEventListener('resize',requestUpdate);prefersReduced.addEventListener?.('change',requestUpdate);requestUpdate();
 
 const companyLogos={

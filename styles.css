@@ -523,3 +523,50 @@ html{scroll-padding-top:var(--header-height,108px)}
 .a2j-mosaic .lm-f .lm-alt img{object-position:center 8%;transform-origin:50% 15%}
 .a2j-mosaic .lm-e .lm-alt img{object-position:center 30%}
 @media (prefers-reduced-motion:reduce){.lm-alt{animation:none}}
+/* Auditoria UX (dez/2026) */
+/* 1. Celular: menu recolhido com botão, cabeçalho baixo */
+@media(max-width:700px){
+ .site-header{min-height:0;height:76px;padding:0 5vw}
+ .site-header nav{display:none!important}
+ .site-header .menu-toggle{display:flex!important;font-size:18px;font-weight:700;padding:12px 4px}
+ .site-header .menu-toggle span{font-size:22px;transition:transform .2s}
+ .site-header.menu-open .menu-toggle span{transform:rotate(45deg)}
+ .site-header .mobile-menu{position:absolute;top:100%;left:0;right:0;background:var(--blue);flex-direction:column;padding:8px 6vw 20px;border-top:1px solid #ffffff22;box-shadow:0 18px 30px -12px #0008}
+ .site-header.menu-open .mobile-menu{display:flex!important}
+ .site-header .mobile-menu a{font-size:20px;padding:16px 0;border-bottom:1px solid #ffffff1c}
+ html{scroll-padding-top:90px}
+}
+/* 3. Sequência de marcas mais curta (cerca de meia tela por empresa) */
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){.brands{height:560vh}}
+/* Navegação da sequência: bolinhas, contador e atalho para pular */
+.brands-ui{align-items:flex-start;gap:16px}
+.brand-dots{display:flex;gap:6px;pointer-events:auto;margin-left:auto;margin-right:12px;background:#1b2d49dd;padding:6px 8px;border-radius:999px}
+.brand-dot{border:0;background:transparent;cursor:pointer;padding:6px;display:grid;place-items:center;border-radius:999px}
+.brand-dot span{display:block;width:12px;height:12px;border-radius:50%;background:#ffffff66;overflow:hidden;text-indent:200%;white-space:nowrap;transition:background .2s,width .25s}
+.brand-dot[aria-current="true"] span{background:#f37a52;width:30px;border-radius:999px}
+.brand-dot:hover span{background:#fff}
+.brand-dot:focus-visible{outline:3px solid #f37a52;outline-offset:2px}
+.brands-ui .brand-skip{position:absolute;right:0;top:calc(100% + 10px);pointer-events:auto;background:#1b2d49dd;color:#fff;font-size:17px;font-weight:700;padding:8px 14px;border-radius:999px;text-shadow:none}
+.brands-ui .brand-skip:hover,.brands-ui .brand-skip:focus-visible{background:#f37a52}
+.brands-flow .brand-dots,.brands-flow .brand-skip{display:none}
+@media(max-width:700px),(prefers-reduced-motion:reduce){.brand-dots,.brand-skip{display:none}}
+/* 2. Escala mínima de fontes. O body tem zoom:.75, então o tamanho real = valor CSS × 0,75.
+   Mínimos reais: rótulos 12px (16px CSS), botões e menus 14–15px (19–20px CSS), texto corrido 15–16px (20–21,5px CSS). */
+.state-panel-kicker,.partner-logos>span,.map-attribution,.map-attribution a,.careers-photo>span,
+.brand-content .brand-kicker,.value-grid article>span,.contact-item>span,.footer-legal,
+.section-label,.footer-bottom span,.footer-bottom a,.brand-count span:last-child{font-size:16px!important}
+.hg-eyebrow{font-size:17px!important}
+.site-header nav a{font-size:19px!important}
+.hg-stats li span{font-size:19px!important}
+.brand-slide .visit-link{font-size:19px!important}
+.hg-btn,.hg-link,.careers-copy .button-primary{font-size:20px!important}
+.milestone-body p{font-size:20px!important;line-height:1.45}
+.brand-content>p{font-size:21px!important;line-height:1.5}
+.about-copy p,.value-grid article p,.contact-note,.presence-copy>p,.careers-copy>p,.hg-lead{font-size:21.5px!important;line-height:1.55}
+@media(max-width:700px){
+ .about-copy p,.value-grid article p,.contact-note,.presence-copy>p,.careers-copy>p,.hg-lead,.brand-content>p{font-size:20px!important}
+ .milestone-body p{font-size:20px!important}
+ .contact-item a,.contact-item p{font-size:20px!important}
+}
+/* 4. Teclado: empresas fora da vez ficam transparentes, mas continuam focáveis (o script rola até elas) */
+.brands .brand-slide{visibility:visible}
