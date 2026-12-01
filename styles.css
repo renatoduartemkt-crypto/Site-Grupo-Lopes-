@@ -666,3 +666,18 @@ html{scroll-padding-top:var(--header-height,108px)}
 }
 @media (prefers-reduced-motion:reduce){.tl-item{animation:none}}
 @media(max-width:980px){.tl-item{grid-template-columns:1fr 84px;padding:10px 0;gap:12px}.tl-up .tl-media,.tl-down .tl-media{width:84px;border-radius:10px}.tl-selo{font-size:17px}.tl-year{font-size:28px}.tl-label{font-size:17px}.tl-text{gap:2px}}
+/* Nossa história: fundo branco e 12 marcos (2 faixas de 6), como a referência */
+.story{background:#fff!important;color:#1b2d49}
+.story .story-heading h2{color:#1b2d49}
+.story .story-heading h2 span{color:#687488}
+.story .section-label.light{color:#1b2d49}
+.tl-light .tl-row{grid-template-columns:repeat(6,1fr)}
+.tl-light .tl-row:before{background:#1b2d49}
+.tl-light .tl-dot{background:#fff;border-color:#1b2d49;box-shadow:0 0 0 4px #fff}
+.tl-light .tl-year{color:#e8542b}
+.tl-light .tl-label{color:#1b2d49}
+.tl-light .tl-text:after{background:#1b2d49}
+.tl-light .tl-media{width:min(180px,80%);box-shadow:0 10px 24px -14px #1b2d4999;border:1px solid #e3e7ee}
+.tl-light .tl-end{color:#687488}
+.tl-light .tl-end strong{color:#1b2d49}
+@media(max-width:980px){.tl-light .tl-row{grid-template-columns:1fr}.tl-light .tl-up .tl-media,.tl-light .tl-down .tl-media{width:84px}}
