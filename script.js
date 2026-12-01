@@ -179,3 +179,7 @@ syncHeaderHeight();
  if(!('IntersectionObserver' in window)||prefersReduced.matches){arts.forEach(a=>a.classList.add('is-in'));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.15});
  arts.forEach(a=>io.observe(a));})();
+// Abas da linha do tempo (uma arte por vez)
+(()=>{const tabs=[...document.querySelectorAll('.tl-tabs [role=tab]')];if(!tabs.length)return;
+ const show=k=>tabs.forEach((b,i)=>{const on=i===k;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).classList.toggle('is-on',on)});
+ tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;show(k);tabs[k].focus()}})});})();

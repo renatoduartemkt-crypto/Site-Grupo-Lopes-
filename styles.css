@@ -747,3 +747,50 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hg-brands li img{height:auto!important;max-height:80%}
 .hg-brands .hb-lopes img{width:75%!important}.hg-brands .hb-dfs img{width:63%!important}.hg-brands .hb-a2j img{width:46%!important}
 .hg-brands .hb-opta img{width:61%!important}.hg-brands .hb-trial img{width:86%!important}.hg-brands .hb-lupus img{width:79%!important}
+/* --- Ajustes de dezembro: menos "cara de artificial" --- */
+/* 1. Navegação das marcas: barra discreta e translúcida na base do card (substitui os botões do canto) */
+.brands-ui .brand-dots,.brands-ui .brand-count,.brands-ui .brand-skip{display:none!important}
+.brand-meter{display:none!important}
+.brand-nav{position:absolute;z-index:40;right:4.5vw;bottom:34px;display:flex;align-items:center;gap:18px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px -10px rgba(27,45,73,.45);color:#1b2d49}
+.brand-nav .brand-count{display:flex;align-items:baseline;gap:4px;font-size:17px;font-weight:700;background:none;padding:0;color:#1b2d49;text-shadow:none}
+.brand-nav .brand-count span:first-child{font-size:17px}
+.brand-nav .brand-count span:last-child{font-size:16px!important;opacity:.55;font-weight:400}
+.brand-nav .brand-dots{display:flex;gap:6px;margin:0;padding:0;background:none}
+.brand-nav .brand-dot{padding:8px 2px}
+.brand-nav .brand-dot span{width:22px;height:4px;border-radius:2px;background:rgba(27,45,73,.22)}
+.brand-nav .brand-dot[aria-current="true"] span{width:40px;background:#1b2d49}
+.brand-nav .brand-dot:hover span{background:rgba(27,45,73,.55)}
+.brand-nav .brand-skip{position:static;background:none;color:#1b2d49;font-size:16px;font-weight:700;padding:0 0 0 14px;border-left:1px solid rgba(27,45,73,.2);border-radius:0;text-shadow:none}
+.brand-nav .brand-skip:hover,.brand-nav .brand-skip:focus-visible{background:none;color:#e8542b}
+.brands-flow .brand-nav{display:none}
+@media(max-width:700px),(prefers-reduced-motion:reduce){.brand-nav{display:none}}
+
+/* 2. Quem somos: duas colunas equilibradas, título à esquerda e texto à direita */
+#quem-somos.about{display:block;padding-top:110px;padding-bottom:110px}
+.about-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:7vw;align-items:end;max-width:1760px;margin:0 auto}
+.about-head .section-label{margin-bottom:22px}
+.about-head h2{margin:0;font-size:clamp(46px,4vw,72px);line-height:1.08;letter-spacing:-.02em}
+#quem-somos .about-copy{display:block;margin:0;max-width:none;border-left:3px solid #e8542b;padding-left:36px}
+#quem-somos .about-copy .lead{font-size:30px!important;line-height:1.35;color:#1b2d49;font-weight:500;margin:0 0 18px}
+#quem-somos .about-copy>p:last-child{font-size:21.5px!important;max-width:none;margin:0}
+@media(max-width:980px){
+ .about-wrap{grid-template-columns:1fr;gap:34px}
+ #quem-somos.about{padding-top:70px;padding-bottom:70px}
+ #quem-somos .about-copy{padding-left:22px}
+ #quem-somos .about-copy .lead{font-size:25px!important}
+}
+
+/* 3. Nossa história: menor e mais leve, uma arte por vez com abas */
+.tl-arts{display:block;max-width:1480px;margin:0 auto;padding:6px 4.5vw 10px}
+.tl-tabs{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
+.tl-tabs button{font:inherit;font-size:18px;font-weight:700;color:#1b2d49;background:#fff;border:1px solid #d8dde4;border-radius:999px;padding:10px 22px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tl-tabs button[aria-selected="true"]{background:#1b2d49;color:#fff;border-color:#1b2d49}
+.tl-tabs button:hover{border-color:#1b2d49}
+.tl-tabs button:focus-visible{outline:3px solid #e8542b;outline-offset:2px}
+.tl-panels{display:grid}
+.tl-panels .tl-art{grid-area:1/1;width:100%;height:auto;opacity:0;visibility:hidden;transform:none;transition:opacity .45s ease,visibility 0s linear .45s}
+.tl-panels .tl-art.is-on{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+.story .story-heading{text-align:center;justify-content:center}
+.story .story-heading h2{font-size:clamp(34px,2.8vw,48px)}
+.story{padding-top:70px!important;padding-bottom:60px!important}
+@media(max-width:980px){.tl-arts{display:none}.story .story-heading{text-align:left;justify-content:flex-start}}
