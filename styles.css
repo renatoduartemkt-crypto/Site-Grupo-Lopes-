@@ -476,35 +476,51 @@ html{scroll-padding-top:var(--header-height,108px)}
 .brand-lupus .visit-link{--vl-bg:#fff;--vl-fg:#11120f;--vl-dot:#d4af37;--vl-dot-fg:#11120f}
 @media(max-width:700px){.brand-slide .visit-link{font-size:14px;padding-left:20px;gap:12px}.brand-slide .visit-link b{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.brand-slide .visit-link b{animation:none}}
-/* Cards das demais empresas: foto fatiada em mosaico animado, nas cores de cada marca */
-.co-mosaic{--c1:#1b2d49;--c2:#f37a52;position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px;background:#fff;overflow:hidden}
-.co-mosaic>div{position:relative;overflow:hidden}
-.co-mosaic i{position:absolute;background:var(--img) var(--pos,center)/cover no-repeat;transform-origin:center;animation:lm-drift 16s ease-in-out infinite alternate;will-change:transform}
-.co-mosaic .lm-a i{width:300%;height:200%;left:0;top:0}
-.co-mosaic .lm-b i{width:150%;height:400%;left:-50%;top:0}
-.co-mosaic .lm-c i{width:300%;height:400%;left:-100%;top:-100%}
-.co-mosaic .lm-d i{width:300%;height:400%;left:-200%;top:-100%}
-.co-mosaic .lm-e i{width:150%;height:400%;left:0;top:-200%}
-.co-mosaic .lm-f i{width:300%;height:200%;left:-200%;top:-100%}
-.co-mosaic .lm-g i{width:300%;height:400%;left:0;top:-300%}
-.co-mosaic .lm-h i{width:300%;height:400%;left:-100%;top:-300%}
-.co-mosaic .lm-b i{animation-duration:19s;animation-delay:-4s}.co-mosaic .lm-c i{animation-duration:13s;animation-delay:-8s}
-.co-mosaic .lm-d i{animation-duration:17s;animation-delay:-2s}.co-mosaic .lm-e i{animation-duration:21s;animation-delay:-11s}
-.co-mosaic .lm-f i{animation-duration:15s;animation-delay:-6s}.co-mosaic .lm-g i{animation-duration:18s;animation-delay:-9s}
-.co-mosaic .lm-h i{animation-duration:14s;animation-delay:-3s}
-.co-mosaic>div:before{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;pointer-events:none;z-index:1}
-.co-mosaic .lm-a i,.co-mosaic .lm-d i,.co-mosaic .lm-g i,.co-mosaic .lm-c i,.co-mosaic .lm-f i{filter:grayscale(1) brightness(1.25) contrast(1.05)}
-.co-mosaic .lm-a:before,.co-mosaic .lm-d:before,.co-mosaic .lm-g:before{background:var(--c1);mix-blend-mode:color;opacity:.92}
-.co-mosaic .lm-c:before,.co-mosaic .lm-f:before{background:var(--c2);mix-blend-mode:color;opacity:.92}
-.co-mosaic:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-100%);animation:lm-shine 9s ease-in-out infinite;pointer-events:none;z-index:2}
-.co-mosaic>div:after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:lm-blink 12s ease-in-out infinite;pointer-events:none;z-index:2}
-.co-mosaic .lm-c:after{animation-delay:1.5s}.co-mosaic .lm-e:after{animation-delay:4.5s}.co-mosaic .lm-b:after{animation-delay:7.5s}.co-mosaic .lm-f:after{animation-delay:10.5s}
-.co-mosaic .lm-a:after,.co-mosaic .lm-d:after,.co-mosaic .lm-g:after,.co-mosaic .lm-h:after{animation:none}
-.brand-dfs .co-mosaic{--c1:#061f3b;--c2:#e8742b;background:rgba(255,255,255,.85)}
-.brand-a2j .co-mosaic{--c1:#1b2d49;--c2:#e85a2a}
-.brand-opta .co-mosaic{--c1:#1b2d49;--c2:#f16524}
-.brand-trial .co-mosaic{--c1:#3d2eb9;--c2:#6734bd;background:rgba(255,255,255,.85)}
-.brand-lupus .co-mosaic{--c1:#11120f;--c2:#d4af37;background:#d4af37}
-@media (prefers-reduced-motion:reduce){.co-mosaic i,.co-mosaic:after,.co-mosaic>div:after{animation:none}}
-.brand-lupus .co-mosaic .lm-c i{filter:none}.brand-lupus .co-mosaic .lm-c:before{opacity:0}
-.brand-lupus .co-mosaic .lm-h i{filter:grayscale(1) brightness(1.25) contrast(1.05)}.brand-lupus .co-mosaic .lm-h:before{background:var(--c2);mix-blend-mode:color;opacity:.92}
+/* Cards das demais empresas: uma animação própria por empresa, sem fatiar as fotos de pessoas */
+.fx{position:absolute;inset:0;overflow:hidden;background:#0b1626}
+.brand-slide .fx>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--fo,center);animation:fx-zoom 22s ease-in-out infinite alternate}
+@keyframes fx-zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.fx-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fx-draw{fill:none;stroke:var(--fx-line,#fff);stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85;animation:fx-draw 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+.fx-thick{stroke-width:4}
+.fx-svg{filter:drop-shadow(0 0 6px rgba(0,0,0,.35)) drop-shadow(0 0 3px var(--fx-line,#fff))}
+@keyframes fx-draw{0%{stroke-dashoffset:1;opacity:0}8%{opacity:.85}45%,80%{stroke-dashoffset:0;opacity:.85}100%{stroke-dashoffset:0;opacity:0}}
+.fx-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;box-sizing:border-box;border-radius:50%;background:var(--fx-dot,#fff);box-shadow:0 0 0 0 var(--fx-dot,#fff);animation:fx-ping 3s ease-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes fx-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fx-dot,#fff) 70%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+/* DFS: planta arquitetônica desenhando sobre a casa */
+.fx-dfs{--fx-line:rgba(255,255,255,.7);--fx-dot:#e8742b}
+.fx-dfs .fx-draw{stroke-dasharray:4 6;stroke-dashoffset:0;animation-name:fx-blue}
+.fx-dfs .fx-thick{stroke:#e8742b;stroke-dasharray:1;stroke-dashoffset:1;animation-name:fx-draw}
+@keyframes fx-blue{0%{opacity:0;stroke-dashoffset:40}15%,80%{opacity:.8}100%{opacity:0;stroke-dashoffset:0}}
+/* Opta: rede de conexões (mãos e mesa, longe dos rostos) */
+.fx-opta-net{--fx-line:#f16524;--fx-dot:#f16524;--fo:50% 30%}
+.fx-opta-net:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(27,45,73,.45));pointer-events:none}
+.fx-opta-net .fx-svg,.fx-opta-net .fx-dot{z-index:1}
+/* TriAL: varredura digital com grade e bits subindo */
+.fx-trial{--fo:50% 30%}
+.fx-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);animation:fx-gridmove 12s linear infinite;pointer-events:none}
+@keyframes fx-gridmove{to{background-position:0 42px,42px 0}}
+.fx-scan{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(180deg,transparent,rgba(120,150,255,.22) 70%,rgba(190,210,255,.55) 98%,transparent);mix-blend-mode:screen;animation:fx-scan 7s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
+@keyframes fx-scan{0%{transform:translateY(-100%);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(480%);opacity:0}}
+.fx-bit{position:absolute;bottom:-12px;width:var(--s,6px);height:var(--s,6px);background:#9fb4ff;border-radius:2px;box-shadow:0 0 8px #7f8cff;opacity:0;animation:fx-rise 7s linear infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes fx-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh);opacity:0}}
+/* Lupus: gráfico dourado subindo, abaixo do rosto, com partículas */
+.fx-lupus{--fx-line:#d4af37;--fo:50% 35%}
+.fx-lupus .fx-svg{z-index:1}
+.fx-area{fill:rgba(212,175,55,.18);opacity:0;animation:fx-area 9s ease-in-out infinite}
+@keyframes fx-area{0%,30%{opacity:0}50%,80%{opacity:1}100%{opacity:0}}
+.fx-spark{position:absolute;bottom:8%;width:5px;height:5px;border-radius:50%;background:#f3d36b;box-shadow:0 0 10px 2px rgba(212,175,55,.8);opacity:0;animation:fx-spark 6s ease-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes fx-spark{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-55vh) scale(1);opacity:0}}
+.fx-lupus:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 44%,rgba(243,211,107,.18) 50%,transparent 56%);transform:translateX(-100%);animation:lm-shine 10s ease-in-out infinite;pointer-events:none}
+/* A2J: prateleiras em faixas verticais que sobem e descem, como estoque em movimento */
+.fx-strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#fff}
+.fx-strips>div{position:relative;overflow:hidden}
+.fx-strips i{position:absolute;top:-6%;height:112%;width:500%;background:var(--img) var(--pos,center)/cover no-repeat;animation:fx-up 11s ease-in-out infinite alternate}
+.fx-s0 i{left:0}.fx-s1 i{left:-100%;animation-name:fx-down}.fx-s2 i{left:-200%}.fx-s3 i{left:-300%;animation-name:fx-down}.fx-s4 i{left:-400%}
+.fx-s1 i,.fx-s3 i{animation-duration:13s}
+@keyframes fx-up{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+@keyframes fx-down{from{transform:translateY(4%)}to{transform:translateY(-4%)}}
+.fx-s1 i,.fx-s3 i{filter:grayscale(1) brightness(1.2)}
+.fx-s1:before,.fx-s3:before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:color;opacity:.9;pointer-events:none}
+.fx-s1:before{background:#e85a2a}.fx-s3:before{background:#1b2d49}
+@media (prefers-reduced-motion:reduce){.fx *,.fx:after,.brand-slide .fx>img{animation:none!important}.fx-draw{stroke-dashoffset:0;opacity:.6}.fx-bit,.fx-spark,.fx-scan{display:none}}
