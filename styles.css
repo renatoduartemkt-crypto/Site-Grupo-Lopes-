@@ -458,7 +458,6 @@ html{scroll-padding-top:var(--header-height,108px)}
 .lopes-mosaic>div:after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:lm-blink 12s ease-in-out infinite;pointer-events:none}
 .lm-c:after{animation-delay:1.5s!important}.lm-e:after{animation-delay:4.5s!important}.lm-b:after{animation-delay:7.5s!important}.lm-f:after{animation-delay:10.5s!important}
 .lm-a:after,.lm-d:after,.lm-g:after,.lm-h:after{animation:none!important}
-@keyframes lm-blink{0%,88%,100%{opacity:0}93%{opacity:.18}}
 @media (prefers-reduced-motion:reduce){.brand-slide .lopes-mosaic img,.lopes-mosaic:after,.lopes-mosaic>div:after{animation:none}}
 /* Impede que a faixa de logos alargue o card no celular */
 .brand-slide>*{min-width:0}
@@ -607,3 +606,10 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hm-grupo:after,.hm-foto1:after,.hm-foto2:after{animation:none}
 @media(max-width:700px){.hg-mosaic{order:0;width:min(90vw,420px);margin:8px auto 20px}}
 @media (prefers-reduced-motion:reduce){.hm-tile{opacity:1;transform:none;animation:none}.hm-bg,.hm-chip,.hm-tile:before,.hm-tile:after,.hg-mosaic:after{animation:none!important}}
+/* Topo: blocos de logo em fundo branco, com um filete na cor de cada marca */
+.hm-lopes,.hm-dfs,.hm-a2j,.hm-opta,.hm-trial,.hm-lupus,.hm-grupo{background:#fff!important;box-shadow:inset 0 0 0 1px #e3e7ee}
+.hm-lopes:before,.hm-dfs:before,.hm-a2j:before,.hm-opta:before,.hm-trial:before,.hm-lupus:before,.hm-grupo:before{background:var(--hm-c)!important;mix-blend-mode:normal!important;opacity:1!important;inset:auto 0 0 0!important;height:5px;animation:none!important;background-image:none!important}
+.hm-lopes{--hm-c:#e8542b}.hm-dfs{--hm-c:#061f3b}.hm-a2j{--hm-c:#e85a2a}.hm-opta{--hm-c:#f16524}.hm-trial{--hm-c:#5a35bd}.hm-lupus{--hm-c:#d4af37}.hm-grupo{--hm-c:#1b2d49}
+.hg-mosaic .hm-chip{box-shadow:none;width:88%;padding:4% 5%}
+.hg-mosaic .hm-grupo .hm-chip{width:86%;aspect-ratio:2.4}
+.hm-tile:after{background:#f37a52}
