@@ -55,10 +55,9 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 | 2 | Fontes | Textos na fonte Azo Sans (arredondada), não em Arial/Times |
 | 3 | Menu | Links do topo levam a cada seção; no celular, cabeçalho baixo com botão "Menu" que abre e fecha a lista |
 | 4 | Nossa história | Linha do tempo com 10 marcos (novos estados e novas empresas), alternados acima e abaixo da linha; no celular, linha vertical |
-| 5 | Nossas marcas | Cada empresa é um bloco da página, um abaixo do outro, com a foto alternando de lado |
+| 5 | Nossas marcas | Cada empresa é um bloco da página, com a foto alternando de lado e os estados onde atua (siglas) |
 | 6 | Fotos dos 6 cards | Cada empresa com uma animação própria: Lopes (mosaico do folder), DFS (linhas de planta), A2J (mosaico laranja e azul com fotos de ferramentas Stanley; 5 blocos trocam de foto de tempos em tempos), Opta (rede de conexões), TriAL (varredura digital), Lupus (gráfico dourado subindo). Na Lopes, faixa de 14 logos deslizando |
 | 7 | Cards da A2J e da Opta | Logos de marcas abaixo do texto (4 e 8) |
-| 8 | Mapa | Ao clicar num estado, aparecem as empresas que atuam nele |
 | 9 | Contato | E-mail abre o programa de e-mail; telefone liga no celular |
 | 10 | Botões "Visitar o site" | Pílula na cor de cada empresa, com seta num círculo; abre o site correto em nova aba |
 | 11 | Privacidade | Link "Política de privacidade" no rodapé abre a página e o "Voltar ao site" retorna |

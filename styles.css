@@ -880,3 +880,15 @@ html{scroll-padding-top:var(--header-height,108px)}
 .brands-blocks .brand-content{display:flex;flex-direction:column;justify-content:center}
 .brands-blocks .brand-nav{display:none!important}
 @media(max-width:980px){.brands-blocks .brand-slide{grid-template-columns:1fr;min-height:0}.brands-blocks .brand-slide:nth-child(even) .brand-media{order:0}.brands-blocks .brand-slide .brand-media{min-height:380px}}
+/* Trabalhe conosco: direto ao ponto, título grande */
+.careers-title{font-size:clamp(58px,5.2vw,96px)!important;line-height:1;letter-spacing:-.02em;margin:14px 0 22px;color:#1b2d49}
+.careers-copy>p{max-width:30ch}
+.careers-copy .button-primary{margin-top:26px}
+/* Estados de atuação dentro do bloco de cada empresa */
+.brand-states{margin-top:26px}
+.brand-states>span{display:block;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:10px}
+.brand-states ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.brand-states li{font-size:17px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;opacity:.9;line-height:1}
+.careers-title{font-weight:500}
+.brand-states li{font-size:19px;padding:7px 14px}
+.brand-states{margin-top:30px}
