@@ -51,11 +51,11 @@ Abra o site no domínio novo, no computador e no celular, e confira:
 
 | # | O que conferir | Como deve estar |
 |---|---|---|
-| 1 | Primeira tela | Prisma 3D de 6 faces (uma por empresa) girando na horizontal e parando em cada empresa, sempre com 3 empresas à vista; logo do Grupo grande, acima e centralizado; faixa azul-marinho com 30+ / 6 / 13 |
+| 1 | Primeira tela | Mandala: logo do Grupo no centro e os logos das 6 empresas girando devagar em volta; faixa azul-marinho com 30+ / 6 / 13 e texto de origem |
 | 2 | Fontes | Textos na fonte Azo Sans (arredondada), não em Arial/Times |
 | 3 | Menu | Links do topo levam a cada seção; no celular, cabeçalho baixo com botão "Menu" que abre e fecha a lista |
-| 4 | Nossa história | No computador, uma arte por vez com as abas "1995 – 2021" e "2021 – 2026"; no celular, lista vertical com os mesmos 18 marcos |
-| 5 | Nossas marcas | Ao rolar, os 6 cards trocam (01/06 a 06/06); a barra na base do card (contador, tracinhos clicáveis e "Pular") leva a cada empresa ou salta a sequência; com a tecla Tab, a sequência acompanha o foco |
+| 4 | Nossa história | Linha do tempo com 10 marcos (novos estados e novas empresas), alternados acima e abaixo da linha; no celular, linha vertical |
+| 5 | Nossas marcas | Cada empresa é um bloco da página, um abaixo do outro, com a foto alternando de lado |
 | 6 | Fotos dos 6 cards | Cada empresa com uma animação própria: Lopes (mosaico do folder), DFS (linhas de planta), A2J (mosaico laranja e azul com fotos de ferramentas Stanley; 5 blocos trocam de foto de tempos em tempos), Opta (rede de conexões), TriAL (varredura digital), Lupus (gráfico dourado subindo). Na Lopes, faixa de 14 logos deslizando |
 | 7 | Cards da A2J e da Opta | Logos de marcas abaixo do texto (4 e 8) |
 | 8 | Mapa | Ao clicar num estado, aparecem as empresas que atuam nele |

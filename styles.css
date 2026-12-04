@@ -858,3 +858,25 @@ html{scroll-padding-top:var(--header-height,108px)}
 .hg-bar-lead{margin:0;flex:1;max-width:620px;font-size:22px;line-height:1.5;color:#dfe6f0;border-left:2px solid rgba(255,255,255,.25);padding-left:5vw}
 @media(max-width:980px){.hg-bar-top{flex-direction:column;align-items:flex-start;gap:20px}.hg-bar-top .hg-stats{width:100%}.hg-bar-lead{border-left:0;padding-left:0;max-width:none;font-size:20px}}
 @media(min-width:981px){.hg-bar{flex-direction:column;align-items:stretch;gap:26px}.hg-bar-lead{max-width:760px}.hg-bar .hg-brands{width:100%}}
+/* Mandala do topo: logos em proporção visual equivalente dentro dos círculos */
+.hg-chip img{width:var(--w,78%)!important;height:auto!important;max-height:70%}
+.hg-sat:nth-child(1) .hg-chip img{--w:86%}.hg-sat:nth-child(2) .hg-chip img{--w:72%}.hg-sat:nth-child(3) .hg-chip img{--w:74%}
+.hg-sat:nth-child(4) .hg-chip img{--w:56%}.hg-sat:nth-child(5) .hg-chip img{--w:96%}.hg-sat:nth-child(6) .hg-chip img{--w:88%}
+.hg-chip{padding:12%!important}
+/* Nossa história: 10 marcos numa linha só (novos estados e novas empresas) */
+.tl-one .tl-row{grid-template-columns:repeat(10,1fr);margin-bottom:10px}
+.tl-one{--tl-top:200px;--tl-bot:200px;max-width:1900px;margin:0 auto}
+.tl-one .tl-media{width:min(150px,88%)}
+.tl-one .tl-label{font-size:17px;max-width:13ch}
+.tl-mapa{padding:6%!important}
+@media(max-width:980px){.tl-one .tl-row{grid-template-columns:1fr}.tl-one .tl-media{width:84px}}
+/* Marcas: cada empresa é um bloco da página (sem sequência fixa por rolagem) */
+.brands-blocks{height:auto!important}
+.brands-blocks .brands-sticky{position:relative!important;top:auto!important;height:auto!important;overflow:visible!important}
+.brands-blocks .brand-slides{display:block;position:relative;height:auto}
+.brands-blocks .brand-slide{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(560px,78vh,900px);height:auto}
+.brands-blocks .brand-slide .brand-media{position:relative;height:auto!important;min-height:100%}
+.brands-blocks .brand-slide:nth-child(even) .brand-media{order:2}
+.brands-blocks .brand-content{display:flex;flex-direction:column;justify-content:center}
+.brands-blocks .brand-nav{display:none!important}
+@media(max-width:980px){.brands-blocks .brand-slide{grid-template-columns:1fr;min-height:0}.brands-blocks .brand-slide:nth-child(even) .brand-media{order:0}.brands-blocks .brand-slide .brand-media{min-height:380px}}
